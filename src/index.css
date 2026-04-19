@@ -1,0 +1,109 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Playfair+Display:ital@0;1&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-serif: 'Playfair Display', serif;
+
+  --color-earth-deep: #0D1B1E;
+  --color-earth-forest: #1B4332;
+  --color-earth-moss: #4A7C59;
+  --color-earth-soil: #6B4F3A;
+  --color-earth-sand: #DAD7CD;
+  --color-earth-amber: #B08968;
+  --color-earth-red: #8B2E2E;
+  --color-earth-text: #EDEDED;
+}
+
+@layer base {
+  body {
+    @apply bg-earth-deep text-earth-text font-mono selection:bg-earth-moss/30 overflow-x-hidden;
+    overscroll-behavior: none;
+  }
+}
+
+@layer components {
+  .terminal-cursor {
+    @apply inline-block w-[0.6em] h-[1.1em] bg-earth-text ml-1 align-middle;
+    animation: blink 1s step-end infinite;
+  }
+
+  .glitch-text {
+    position: relative;
+    display: inline-block;
+  }
+
+  /* Glitch effect on hover for the Request Access button */
+  .glitch-text::before,
+  .glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: inherit;
+    opacity: 0;
+  }
+
+  .glitch-hover:hover .glitch-text::before {
+    opacity: 1;
+    left: 2px;
+    text-shadow: -2px 0 var(--color-earth-red);
+    animation: glitch-anim 1s infinite linear alternate-reverse;
+  }
+
+  .glitch-hover:hover .glitch-text::after {
+    opacity: 1;
+    left: -2px;
+    text-shadow: -2px 0 var(--color-earth-moss);
+    animation: glitch-anim2 1s infinite linear alternate-reverse;
+  }
+}
+
+@keyframes blink {
+  from, to { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes glitch-anim {
+  0% { clip-path: inset(80% 0 0 0); }
+  20% { clip-path: inset(20% 0 70% 0); }
+  40% { clip-path: inset(50% 0 10% 0); }
+  60% { clip-path: inset(10% 0 80% 0); }
+  80% { clip-path: inset(30% 0 40% 0); }
+  100% { clip-path: inset(60% 0 20% 0); }
+}
+
+@keyframes glitch-anim2 {
+  0% { clip-path: inset(10% 0 70% 0); }
+  20% { clip-path: inset(50% 0 20% 0); }
+  40% { clip-path: inset(80% 0 10% 0); }
+  60% { clip-path: inset(30% 0 60% 0); }
+  80% { clip-path: inset(70% 0 10% 0); }
+  100% { clip-path: inset(20% 0 80% 0); }
+}
+
+.env-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  background-image: url("https://picsum.photos/seed/forest/1920/1080");
+  background-size: cover;
+  background-position: center;
+  mix-blend-mode: soft-light;
+  filter: contrast(1.5) brightness(0.5);
+  animation: bg-drift 60s ease-in-out infinite alternate;
+}
+
+@keyframes bg-drift {
+  from { transform: scale(1.05) translate(-1%, -1%); }
+  to { transform: scale(1.1) translate(1%, 1%); }
+}
+
+.system-mask {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, transparent 40%, rgba(13, 27, 30, 0.9) 100%);
+  pointer-events: none;
+}
